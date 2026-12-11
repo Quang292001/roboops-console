@@ -1,0 +1,26 @@
+services:
+  broker:
+    image: eclipse-mosquitto:2
+    ports:
+      - "1883:1883"   # MQTT (simulator)
+      - "9001:9001"   # MQTT over WebSocket (browser)
+    volumes:
+      - ./docker/mosquitto.conf:/mosquitto/config/mosquitto.conf:ro
+
+  simulator:
+    build:
+      context: .
+      dockerfile: simulator/Dockerfile
+    environment:
+      MQTT_URL: mqtt://broker:1883
+      HZ: "5"
+    depends_on:
+      - broker
+    restart: unless-stopped
+
+  web:
+    build: .
+    ports:
+      - "8080:80"
+    depends_on:
+      - broker
