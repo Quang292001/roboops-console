@@ -2,7 +2,7 @@
 
 Realtime web console for a warehouse robot fleet: live telemetry dashboard, 3D robot view, remote commands, alerting and a training-data labeling tool.
 
-**Live demo:** _(Vercel link)_ · runs on an in-browser simulator, no backend needed.
+**Live demo:** https://roboops-console-five.vercel.app · runs on an in-browser simulator, no backend needed.
 **Full stack locally:** `docker compose up` → MQTT broker + robot simulator + web app.
 
 ![Fleet overview](docs/fleet.png)
