@@ -1,4 +1,5 @@
 import { beforeEach, describe, expect, it } from 'vitest'
+import { FLEET } from '../core/fleet.ts'
 import { FleetSimulator } from '../core/simulator.ts'
 import { HISTORY_SIZE, getHistory, useFleetStore } from './fleetStore.ts'
 
@@ -11,7 +12,7 @@ describe('fleetStore', () => {
     ingestBatch(sim.step(200))
     ingestBatch(sim.step(200))
     const s = useFleetStore.getState()
-    expect(Object.keys(s.latest)).toHaveLength(8)
+    expect(Object.keys(s.latest)).toHaveLength(FLEET.length)
     expect(getHistory('amr-01')).toHaveLength(2)
     expect(s.version).toBe(2)
   })

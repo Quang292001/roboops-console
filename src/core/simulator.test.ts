@@ -1,4 +1,5 @@
 import { describe, expect, it } from 'vitest'
+import { FLEET, STATIONS } from './fleet.ts'
 import { FleetSimulator } from './simulator.ts'
 
 describe('FleetSimulator', () => {
@@ -18,7 +19,7 @@ describe('FleetSimulator', () => {
         expect(t.x).toBeLessThanOrEqual(40)
       }
     }
-    expect(sim.step(200)).toHaveLength(8)
+    expect(sim.step(200)).toHaveLength(FLEET.length)
   })
 
   it('applies pause, e-stop and reset commands', () => {
@@ -36,6 +37,14 @@ describe('FleetSimulator', () => {
     t = sim.step(200).find((s) => s.robotId === 'amr-01')!
     expect(t.status).toBe('idle')
     expect(t.errorCode).toBeNull()
+  })
+
+  it('gives every AMR its own dock', () => {
+    const amrs = FLEET.filter((r) => r.kind === 'amr')
+    expect(STATIONS.dock.length).toBeGreaterThanOrEqual(amrs.length)
+    const sim = new FleetSimulator({ seed: 2, startTs: 0, faultRate: 0 })
+    const ids = sim.step(0).map((t) => t.robotId)
+    expect(ids).toContain('amr-06')
   })
 
   it('ignores commands for unknown robots', () => {

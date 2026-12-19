@@ -5,8 +5,8 @@ import type { TelemetryTransport } from '../transport/types.ts'
 import { setTransport, useFleetStore } from './fleetStore.ts'
 
 /**
- * Opens the selected transport and batches incoming messages: 8 robots x 5 Hz
- * = 40 msg/s, but React only re-renders about 4 times per second.
+ * Opens the selected transport and batches incoming messages: 9 robots x 5 Hz
+ * = 45 msg/s, but React only re-renders about 4 times per second.
  */
 export function useFleetConnection(flushMs = 250) {
   const source = useFleetStore((s) => s.source)

@@ -58,7 +58,7 @@ export class FleetSimulator {
     let dockIdx = 0
     this.robots = fleet.map((info) => {
       const isArm = info.kind === 'arm'
-      const pos = isArm ? STATIONS.arms[info.id] ?? { x: 34, y: 12 } : STATIONS.dock[dockIdx % 5]
+      const pos = isArm ? STATIONS.arms[info.id] ?? { x: 34, y: 12 } : STATIONS.dock[dockIdx % STATIONS.dock.length]
       const route = isArm ? [] : buildRoute(dockIdx++, this.rng)
       return {
         info,
@@ -161,7 +161,7 @@ export class FleetSimulator {
               r.status = 'charging'
               r.task = 'charging'
             } else {
-              r.route = buildRoute(Math.floor(rng() * 5), rng)
+              r.route = buildRoute(Math.floor(rng() * STATIONS.dock.length), rng)
               r.task = 'transport'
             }
           }
