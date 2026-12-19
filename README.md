@@ -14,7 +14,7 @@ I built this to practise the work of a frontend engineer on a robotics platform:
 | Need on a robotics platform | What the console does |
 |---|---|
 | Real-time monitoring dashboard | 9 robots stream telemetry at 5 Hz (45 msg/s) over **MQTT/WebSocket**; KPIs, warehouse map, robot table |
-| Sensor / metrics visualization | 4 live **Chart.js** charts per robot (battery, motor temp, speed, CPU) with a 60 s window and threshold lines |
+| Sensor / metrics visualization | 5 live **Chart.js** charts per robot (battery, motor temp, speed, CPU, pack voltage) with a 60 s window and threshold lines |
 | Robot visualization and control | **Three.js** (react-three-fiber) model of a 6-axis arm driven by joint telemetry, or an AMR with spinning lidar; pause / resume / dock / e-stop / reset commands |
 | Deployment monitoring | Edge-triggered alerts (low battery, overheating, faults), offline detection, acknowledge workflow |
 | Training data management | Bounding-box labeling tool with keyboard shortcuts, review status, duplicate-box warning (IoU) and **COCO JSON** export |
@@ -84,7 +84,7 @@ npm run dev          # then choose "MQTT broker" in the top bar
 
 | Topic | Direction | Payload |
 |---|---|---|
-| `fleet/{robotId}/telemetry` | robot → UI, QoS 0 | `{ robotId, ts, status, battery, motorTemp, cpu, speed, x, y, heading, joints[], task, errorCode }` |
+| `fleet/{robotId}/telemetry` | robot → UI, QoS 0 | `{ robotId, ts, status, battery, voltage, motorTemp, cpu, speed, x, y, heading, joints[], task, errorCode }` |
 | `fleet/{robotId}/command` | UI → robot, QoS 1 | `{ robotId, action: pause\|resume\|dock\|estop\|reset, ts }` |
 
 ## Project structure

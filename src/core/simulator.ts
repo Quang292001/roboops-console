@@ -21,6 +21,18 @@ interface RobotState {
 }
 
 const AMR_MAX_SPEED = 1.4 // m/s
+
+/** 13S Li-ion pack (48 V nominal): 39.0 V empty, 54.6 V full. */
+export const PACK_V_EMPTY = 39
+export const PACK_V_FULL = 54.6
+/** Voltage sag per m/s of speed: the motors draw current and the pack voltage dips. */
+const SAG_PER_MPS = 0.8
+
+/** Pack voltage from state of charge (%) and current speed. */
+export function packVoltage(battery: number, speed: number): number {
+  const open = PACK_V_EMPTY + ((PACK_V_FULL - PACK_V_EMPTY) * clamp(battery, 0, 100)) / 100
+  return open - SAG_PER_MPS * Math.max(0, speed)
+}
 const AISLES = [7.5, 12.5, 17.5]
 
 function buildRoute(dockIdx: number, rng: () => number) {
@@ -214,6 +226,7 @@ export class FleetSimulator {
       ts: this.now,
       status: r.status,
       battery: round(r.battery, 1),
+      voltage: round(packVoltage(r.battery, r.speed), 2),
       motorTemp: round(r.motorTemp, 1),
       cpu: round(r.cpu, 1),
       speed: round(r.speed, 2),

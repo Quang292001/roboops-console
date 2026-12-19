@@ -18,7 +18,7 @@ export function parseTelemetry(raw: string | Uint8Array): Telemetry | null {
     const text = typeof raw === 'string' ? raw : new TextDecoder().decode(raw)
     const d = JSON.parse(text)
     if (!d || typeof d.robotId !== 'string' || !STATUSES.has(d.status)) return null
-    for (const k of ['ts', 'battery', 'motorTemp', 'cpu', 'speed', 'x', 'y', 'heading'] as const) {
+    for (const k of ['ts', 'battery', 'voltage', 'motorTemp', 'cpu', 'speed', 'x', 'y', 'heading'] as const) {
       if (!isNum(d[k])) return null
     }
     if (!Array.isArray(d.joints) || !d.joints.every(isNum)) return null
@@ -27,6 +27,7 @@ export function parseTelemetry(raw: string | Uint8Array): Telemetry | null {
       ts: d.ts,
       status: d.status,
       battery: d.battery,
+      voltage: d.voltage,
       motorTemp: d.motorTemp,
       cpu: d.cpu,
       speed: d.speed,

@@ -14,6 +14,8 @@ describe('protocol', () => {
     expect(parseTelemetry('{"robotId":"x","status":"flying"}')).toBeNull()
     const [t] = new FleetSimulator({ seed: 1 }).step(200)
     expect(parseTelemetry(JSON.stringify({ ...t, battery: 'full' }))).toBeNull()
+    const { voltage: _omit, ...noVoltage } = t
+    expect(parseTelemetry(JSON.stringify(noVoltage))).toBeNull()
     expect(parseTelemetry(JSON.stringify({ ...t, joints: [1, 'a'] }))).toBeNull()
   })
 

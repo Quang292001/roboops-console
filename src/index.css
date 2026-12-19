@@ -134,6 +134,7 @@ table.robots { width: 100%; border-collapse: collapse; }
 .view3d-panel { grid-area: view; }
 .cmd-panel { grid-area: cmd; }
 .charts { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+.chart-wide { grid-column: 1 / -1; }
 .chart { background: var(--panel-2); border-radius: 8px; padding: 10px 12px; }
 .chart-head { display: flex; justify-content: space-between; font-size: 12px; color: var(--dim); margin-bottom: 4px; }
 .chart-body { height: 170px; position: relative; }

@@ -15,6 +15,7 @@ export interface Telemetry {
   ts: number
   status: RobotStatus
   battery: number // %
+  voltage: number // V, battery pack under load
   motorTemp: number // °C
   cpu: number // %
   speed: number // m/s

@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest'
 import { FLEET, STATIONS } from './fleet.ts'
-import { FleetSimulator } from './simulator.ts'
+import { FleetSimulator, PACK_V_EMPTY, PACK_V_FULL, packVoltage } from './simulator.ts'
 
 describe('FleetSimulator', () => {
   it('is deterministic for the same seed', () => {
@@ -58,6 +58,28 @@ describe('FleetSimulator', () => {
     const a = sim.step(200).find((s) => s.robotId === 'amr-02')!
     const b = sim.step(1000).find((s) => s.robotId === 'amr-02')!
     expect([b.x, b.y]).toEqual([a.x, a.y])
+  })
+})
+
+describe('packVoltage', () => {
+  it('maps state of charge to the pack voltage range', () => {
+    expect(packVoltage(0, 0)).toBe(PACK_V_EMPTY)
+    expect(packVoltage(100, 0)).toBeCloseTo(PACK_V_FULL)
+    expect(packVoltage(50, 0)).toBeCloseTo((PACK_V_EMPTY + PACK_V_FULL) / 2)
+  })
+
+  it('sags under load', () => {
+    expect(packVoltage(80, 1.2)).toBeLessThan(packVoltage(80, 0))
+  })
+
+  it('stays in a realistic range in the simulator', () => {
+    const sim = new FleetSimulator({ seed: 4, startTs: 0, faultRate: 0 })
+    for (let i = 0; i < 300; i++) {
+      for (const t of sim.step(200)) {
+        expect(t.voltage).toBeGreaterThan(PACK_V_EMPTY - 2)
+        expect(t.voltage).toBeLessThanOrEqual(PACK_V_FULL)
+      }
+    }
   })
 })
 

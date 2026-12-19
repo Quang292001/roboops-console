@@ -3,7 +3,7 @@ import { evaluateAlerts } from './alerts.ts'
 import type { Telemetry } from './types.ts'
 
 const base: Telemetry = {
-  robotId: 'amr-01', ts: 0, status: 'active', battery: 80, motorTemp: 40, cpu: 30, speed: 1, x: 0, y: 0, heading: 0, joints: [], task: null, errorCode: null,
+  robotId: 'amr-01', ts: 0, status: 'active', battery: 80, voltage: 50, motorTemp: 40, cpu: 30, speed: 1, x: 0, y: 0, heading: 0, joints: [], task: null, errorCode: null,
 }
 let n = 0
 const id = () => `a${n++}`

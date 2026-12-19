@@ -11,12 +11,14 @@ import { BatteryBar, Panel, StatusPill, fmtTime } from '../../components/ui.tsx'
 const Robot3D = lazy(() => import('./Robot3D.tsx'))
 
 const BATTERY_TH = [{ value: 20, color: '#f4b74088' }]
+// below ~42 V (≈20% charge) the pack is close to its cut-off
+const VOLTAGE_TH = [{ value: 42, color: '#f4b74088' }]
 const TEMP_TH = [
   { value: 75, color: '#f4b74088' },
   { value: 85, color: '#ef5b6b88' },
 ]
 
-function toPoints(hist: Telemetry[], key: 'battery' | 'motorTemp' | 'speed' | 'cpu') {
+function toPoints(hist: Telemetry[], key: 'battery' | 'voltage' | 'motorTemp' | 'speed' | 'cpu') {
   if (!hist.length) return []
   const last = hist[hist.length - 1].ts
   return hist.map((h) => ({ x: (h.ts - last) / 1000, y: h[key] }))
@@ -42,6 +44,7 @@ export function RobotPage() {
       motorTemp: toPoints(hist, 'motorTemp'),
       speed: toPoints(hist, 'speed'),
       cpu: toPoints(hist, 'cpu'),
+      voltage: toPoints(hist, 'voltage'),
     }
   }, [id, version])
 
@@ -87,6 +90,9 @@ export function RobotPage() {
           <LiveChart label={t('chart.temp')} color="#ef8f5b" points={series.motorTemp} min={30} max={100} thresholds={TEMP_TH} />
           <LiveChart label={t('chart.speed')} color="#7c8cff" points={series.speed} min={0} max={1.6} />
           <LiveChart label={t('chart.cpu')} color="#c58cf0" points={series.cpu} min={0} max={100} />
+          <div className="chart-wide">
+            <LiveChart label={t('chart.voltage')} color="#e8d35b" points={series.voltage} min={36} max={56} thresholds={VOLTAGE_TH} />
+          </div>
         </div>
       </Panel>
 
