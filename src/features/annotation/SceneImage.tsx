@@ -39,6 +39,18 @@ export const SceneImage = memo(function SceneImage({ frame }: { frame: Frame }) 
                 <rect x={o.x + o.w * 0.18} y={o.y + o.w * 0.6 + o.h * 0.45} width={o.w * 0.64} height={o.h - o.w * 0.6 - o.h * 0.45} fill="#33415a" />
               </g>
             )
+          case 'forklift':
+            return (
+              <g key={i}>
+                {/* mast and forks on the left, cab and body on the right */}
+                <rect x={o.x} y={o.y} width={o.w * 0.08} height={o.h * 0.9} fill="#4a4f57" />
+                <rect x={o.x - o.w * 0.04} y={o.y + o.h * 0.78} width={o.w * 0.3} height={o.h * 0.06} fill="#6b7079" />
+                <rect x={o.x + o.w * 0.3} y={o.y + o.h * 0.1} width={o.w * 0.4} height={o.h * 0.45} fill="none" stroke="#3b3f45" strokeWidth={4} />
+                <rect x={o.x + o.w * 0.2} y={o.y + o.h * 0.5} width={o.w * 0.8} height={o.h * 0.32} rx={4} fill="#e6b422" />
+                <circle cx={o.x + o.w * 0.35} cy={o.y + o.h * 0.86} r={o.h * 0.13} fill="#111" />
+                <circle cx={o.x + o.w * 0.85} cy={o.y + o.h * 0.86} r={o.h * 0.13} fill="#111" />
+              </g>
+            )
           case 'robot':
             return (
               <g key={i}>

@@ -36,7 +36,25 @@ describe('COCO export', () => {
     const coco = toCoco(frames, boxes)
     expect(coco.images).toHaveLength(3)
     expect(coco.annotations).toEqual([{ id: 1, image_id: 2, category_id: 3, bbox: [10, 20, 30, 40], area: 1200, iscrowd: 0 }])
-    expect(coco.categories.map((c) => c.name)).toEqual(['box', 'pallet', 'person', 'robot'])
+    expect(coco.categories.map((c) => c.name)).toEqual(['box', 'pallet', 'person', 'robot', 'forklift'])
+  })
+
+  it('exports forklift boxes as category 5', () => {
+    const frames = generateFrames(1)
+    const boxes: Box[] = [{ id: 'f1', frameId: frames[0].id, cls: 'forklift', x: 100, y: 180, w: 140, h: 100 }]
+    const coco = toCoco(frames, boxes)
+    expect(coco.annotations[0].category_id).toBe(5)
+    expect(coco.categories.find((c) => c.id === 5)?.name).toBe('forklift')
+  })
+
+  it('includes forklifts in the synthetic scenes', () => {
+    const objects = generateFrames(40).flatMap((f) => f.objects)
+    const forklifts = objects.filter((o) => o.cls === 'forklift')
+    expect(forklifts.length).toBeGreaterThan(0)
+    for (const o of forklifts) {
+      expect(o.x + o.w).toBeLessThanOrEqual(IMG_W)
+      expect(o.y + o.h).toBeLessThanOrEqual(IMG_H)
+    }
   })
 
   it('generates deterministic frames', () => {

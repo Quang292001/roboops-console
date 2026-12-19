@@ -8,6 +8,7 @@ export const CLASSES = [
   { id: 2, name: 'pallet', color: '#36c5a8' },
   { id: 3, name: 'person', color: '#ef5b6b' },
   { id: 4, name: 'robot', color: '#7c8cff' },
+  { id: 5, name: 'forklift', color: '#e07bd8' },
 ] as const
 export type ClassName = (typeof CLASSES)[number]['name']
 
@@ -68,8 +69,8 @@ export function generateFrames(count = 12, seed = 7): Frame[] {
     const n = 3 + Math.floor(rng() * 4)
     for (let k = 0; k < n; k++) {
       const r = rng()
-      const cls: ClassName = r < 0.45 ? 'box' : r < 0.7 ? 'pallet' : r < 0.88 ? 'person' : 'robot'
-      const size = cls === 'person' ? { w: 40 + rng() * 20, h: 110 + rng() * 40 } : cls === 'pallet' ? { w: 110 + rng() * 40, h: 30 + rng() * 10 } : cls === 'robot' ? { w: 80 + rng() * 30, h: 50 + rng() * 15 } : { w: 50 + rng() * 40, h: 40 + rng() * 40 }
+      const cls: ClassName = r < 0.4 ? 'box' : r < 0.62 ? 'pallet' : r < 0.78 ? 'person' : r < 0.9 ? 'robot' : 'forklift'
+      const size = cls === 'person' ? { w: 40 + rng() * 20, h: 110 + rng() * 40 } : cls === 'pallet' ? { w: 110 + rng() * 40, h: 30 + rng() * 10 } : cls === 'robot' ? { w: 80 + rng() * 30, h: 50 + rng() * 15 } : cls === 'forklift' ? { w: 120 + rng() * 30, h: 90 + rng() * 20 } : { w: 50 + rng() * 40, h: 40 + rng() * 40 }
       objects.push({ cls, x: 20 + rng() * (IMG_W - 40 - size.w), y: 170 + rng() * (IMG_H - 180 - size.h), ...size })
     }
     return { id: `frame-${String(i + 1).padStart(3, '0')}`, robotId: cams[i % cams.length], ts: base + i * 37_000, objects }
